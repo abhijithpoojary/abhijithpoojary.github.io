@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhijith B R · Salesforce Administrator &amp; Developer</title>
+<meta name="description" content="Salesforce Administrator, Developer and troubleshooting specialist with 4+ years taking client orgs from the first requirements call to go-live, and keeping them running in production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
+<noscript><style>.loader{display:none}.line>span{transform:none!important}[data-reveal]{opacity:1!important;transform:none!important}.w{opacity:1!important}</style></noscript>
+<style>
+  :root {
+    --paper: #efebe3;
+    --paper-2: #e5e0d5;
+    --ink: #131211;
+    --ink-2: #1d1b19;
+    --muted: #6d675e;
+    --muted-d: #8f897f;
+    --accent: #5a3825;
+    --accent-l: #c9a27e;
+    --line: rgba(19,18,17,.14);
+    --line-d: rgba(239,235,227,.14);
+    --ease: cubic-bezier(.19,1,.22,1);
+    --ease-io: cubic-bezier(.7,0,.2,1);
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: Geist, system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body.locked { overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  ::selection { background: var(--accent); color: var(--paper); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; text-transform: uppercase; }
+  .serif { font-family: var(--serif); font-weight: 400; }
+  em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+  .label { display: flex; gap: 10px; align-items: center; color: var(--muted); margin: 0 0 28px; }
+  .label::after { content: ""; flex: 0 0 48px; height: 1px; background: currentColor; opacity: .5; }
+  .ph-mark { color: var(--accent); font-family: var(--mono); font-size: .35em; vertical-align: super; margin-left: 2px; }
+
+  /* ---------- Loader ---------- */
+  .loader { position: fixed; inset: 0; z-index: 200; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(16px, 4vw, 48px); clip-path: inset(0 0 0 0); transition: clip-path 1s var(--ease-io); }
+  .loader.done { clip-path: inset(0 0 100% 0); }
+  .ld-row { display: flex; justify-content: space-between; gap: 12px; color: var(--muted-d); }
+  .ld-big { font-family: var(--serif); font-size: clamp(120px, 32vw, 420px); line-height: .8; letter-spacing: -.04em; }
+  .ld-big i { font-style: italic; color: var(--accent-l); }
+  .ld-foot { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  .ld-log { color: var(--paper); min-height: 1.4em; }
+  .ld-bar { flex: 1 1 200px; max-width: 420px; height: 1px; background: var(--line-d); position: relative; }
+  .ld-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent-l); }
+
+  /* ---------- Cursor ---------- */
+  .cursor, .cursor-dot { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 150; border-radius: 50%; display: none; }
+  .has-cursor .cursor { display: grid; }
+  .has-cursor .cursor-dot { display: block; }
+  .cursor { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1px solid #fff; mix-blend-mode: difference; display: grid; place-items: center; transition: width .4s var(--ease), height .4s var(--ease), margin .4s var(--ease), background .3s, border-color .3s; }
+  .cursor span { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: #fff; opacity: 0; transition: opacity .2s; }
+  .cursor.big { width: 92px; height: 92px; margin: -46px 0 0 -46px; mix-blend-mode: normal; background: var(--accent); border-color: var(--accent); }
+  .cursor.big span { opacity: 1; }
+  .cursor.link { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+  .cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; mix-blend-mode: difference; }
+  @media (hover: hover) and (pointer: fine) { .has-cursor, .has-cursor * { cursor: none !important; } }
+
+  /* ---------- Header with Salesforce-style Path ---------- */
+  .top { --hb: var(--paper); --hf: var(--ink); --chip: #e0dacd; --cm: var(--muted);
+    position: fixed; inset: 0 0 auto 0; z-index: 70; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(16px, 4vw, 48px); background: var(--hb); color: var(--hf); border-bottom: 1px solid var(--line); transition: background .5s, color .5s, border-color .5s; }
+  .top.on-dark { --hb: var(--ink); --hf: var(--paper); --chip: #2a2825; --cm: var(--muted-d); border-color: var(--line-d); }
+  .brand { font-family: var(--serif); font-size: 26px; line-height: 1; white-space: nowrap; }
+  .brand i { color: var(--accent); transition: color .5s; }
+  .top.on-dark .brand i { color: var(--accent-l); }
+  .path { display: flex; gap: 3px; list-style: none; margin: 0; padding: 0; }
+  .path li { font-family: var(--mono); font-size: 11px; text-transform: uppercase; padding: 8px 20px 8px 24px; background: var(--chip); color: var(--cm); cursor: pointer; white-space: nowrap;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%); transition: background .45s var(--ease), color .45s; }
+  .path li:first-child { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); border-radius: 4px 0 0 4px; padding-left: 16px; }
+  .path li:last-child { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%); border-radius: 0 4px 4px 0; padding-right: 16px; }
+  .path li.done { background: var(--hf); color: var(--hb); }
+  .path li.done::before { content: "✓ "; }
+  .path li.now { background: var(--accent); color: var(--paper); }
+  .top.on-dark .path li.now { background: var(--accent-l); color: var(--ink); }
+  .stage-m { display: none; color: var(--cm); }
+  .menu-btn { position: relative; z-index: 90; display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; }
+  .menu-btn i { width: 34px; height: 34px; border-radius: 50%; border: 1px solid currentColor; position: relative; transition: transform .5s var(--ease); }
+  .menu-btn i::before, .menu-btn i::after { content: ""; position: absolute; left: 10px; right: 10px; height: 1px; background: currentColor; top: 14px; transition: transform .5s var(--ease), top .5s var(--ease); }
+  .menu-btn i::after { top: 19px; }
+  .menu-open .menu-btn i::before { top: 16px; transform: rotate(45deg); }
+  .menu-open .menu-btn i::after { top: 16px; transform: rotate(-45deg); }
+  .menu-open .top { --hb: var(--accent); --hf: var(--paper); --cm: var(--paper); border-color: transparent; }
+  @media (max-width: 1080px) { .path { display: none; } .stage-m { display: block; } }
+  @media (max-width: 520px) { .stage-m { display: none; } }
+
+  /* ---------- Full-screen menu ---------- */
+  .menu { position: fixed; inset: 0; z-index: 65; background: var(--accent); color: var(--paper); clip-path: circle(0px at calc(100% - 60px) 32px); transition: clip-path .9s var(--ease-io); display: flex; flex-direction: column; justify-content: center; padding: 96px clamp(16px, 4vw, 48px) 32px; visibility: hidden; }
+  .menu-open .menu { clip-path: circle(150vmax at calc(100% - 60px) 32px); visibility: visible; }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu li { overflow: hidden; border-top: 1px solid rgba(239,235,227,.22); }
+  .menu li:last-child { border-bottom: 1px solid rgba(239,235,227,.22); }
+  .menu ul a { display: flex; align-items: baseline; gap: 20px; font-family: var(--serif); font-size: clamp(44px, 9vw, 110px); line-height: 1.05; transform: translateY(100%); transition: transform .8s var(--ease), padding-left .4s var(--ease); }
+  .menu ul a small { font-family: var(--mono); font-size: 12px; }
+  .menu ul a:hover { padding-left: 24px; font-style: italic; }
+  .menu-open .menu ul a { transform: none; }
+  .menu-open .brand i { color: var(--accent-l); }
+  .path, .stage-m { transition: opacity .4s; }
+  .menu-open .path, .menu-open .stage-m { opacity: 0; pointer-events: none; }
+  .menu-open .menu li:nth-child(1) a { transition-delay: .25s; } .menu-open .menu li:nth-child(2) a { transition-delay: .3s; }
+  .menu-open .menu li:nth-child(3) a { transition-delay: .35s; } .menu-open .menu li:nth-child(4) a { transition-delay: .4s; }
+  .menu-open .menu li:nth-child(5) a { transition-delay: .45s; }
+  .menu-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+
+  /* ---------- Hero ---------- */
+  .hero { min-height: 100svh; padding: 104px 0 36px; display: flex; }
+  .hero .wrap { display: flex; flex-direction: column; justify-content: space-between; width: 100%; gap: 40px; }
+  .meta { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .meta div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .meta small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; }
+  .live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #1fae5b; margin-right: 8px; vertical-align: 1px; animation: blink 1.6s infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .hero-title { font-family: var(--serif); font-weight: 400; font-size: clamp(52px, min(12.4vw, 19vh), 200px); line-height: .88; letter-spacing: -.035em; margin: 0; }
+  .line { display: block; overflow: hidden; padding-bottom: .04em; }
+  .line > span { display: inline-block; transform: translateY(108%); transition: transform 1.3s var(--ease); transition-delay: var(--d, 0s); }
+  .ready .line > span { transform: none; }
+  .hero-title em { color: var(--accent); }
+  .hero-title .indent { padding-left: 12vw; }
+  .hero-foot { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+  .hero-foot p { max-width: 520px; font-size: clamp(16px, 1.6vw, 19px); margin: 0 0 24px; }
+  .hero-foot p b { font-weight: 600; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 24px; border-radius: 999px; border: 1px solid var(--ink); font-family: var(--mono); font-size: 12px; text-transform: uppercase; position: relative; overflow: hidden; isolation: isolate; transition: color .45s var(--ease-io); will-change: transform; }
+  .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); border-radius: inherit; transform: translateY(101%); transition: transform .45s var(--ease-io); }
+  .btn:hover { color: var(--paper); }
+  .btn:hover::before { transform: none; }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn.solid::before { background: var(--accent); }
+  .btn.solid:hover { color: var(--paper); }
+  .dark .btn, .contact .btn { border-color: var(--paper); }
+  .dark .btn::before, .contact .btn::before { background: var(--paper); }
+  .dark .btn:hover, .contact .btn:hover { color: var(--ink); }
+  .contact .btn.solid { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+  .badge { width: 150px; height: 150px; position: relative; display: grid; place-items: center; flex: none; }
+  .badge svg { position: absolute; inset: 0; animation: spin 14s linear infinite; }
+  .badge text { font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; fill: var(--ink); }
+  .badge b { width: 54px; height: 54px; border-radius: 50%; background: var(--accent); color: var(--paper); display: grid; place-items: center; font-size: 22px; transition: transform .5s var(--ease); }
+  .badge:hover b { transform: rotate(-45deg) scale(1.1); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 760px) {
+    .meta { grid-template-columns: 1fr 1fr; }
+    .hero-foot { grid-template-columns: 1fr; }
+    .badge { width: 116px; height: 116px; justify-self: end; margin-top: -8px; }
+    .hero-title .indent { padding-left: 0; }
+  }
+
+  /* ---------- Profile (dark panel that expands) ---------- */
+  .dark-wrap { padding: 0; }
+  .dark { background: var(--ink); color: var(--paper); padding: clamp(96px, 14vw, 180px) 0 clamp(72px, 10vw, 140px); clip-path: inset(0 var(--cx, 5vw) round var(--cr, 44px)); will-change: clip-path; }
+  .dark .label { color: var(--muted-d); }
+  .statement { font-family: var(--serif); font-size: clamp(32px, 5.2vw, 78px); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 clamp(64px, 9vw, 120px); max-width: 1180px; }
+  .statement .w { opacity: .16; transition: opacity .3s; }
+  .statement .w.on { opacity: 1; }
+  .statement em .w.on { color: var(--accent-l); }
+  .dark .ph-mark { color: var(--accent-l); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-d); }
+  .stat { padding: 28px 24px 8px 0; border-right: 1px solid var(--line-d); margin-right: 24px; }
+  .stat:last-child { border-right: 0; margin-right: 0; }
+  .odo { font-family: var(--serif); font-size: clamp(64px, 8vw, 128px); line-height: 1; letter-spacing: -.03em; display: flex; height: 1em; overflow: hidden; }
+  .dig { display: block; height: 1em; overflow: hidden; }
+  .reel { display: flex; flex-direction: column; transition: transform 2s var(--ease); }
+  .reel span { height: 1em; line-height: 1; }
+  .odo .suf { color: var(--accent-l); font-style: italic; }
+  .stat p { margin: 10px 0 0; color: var(--muted-d); font-size: 14px; max-width: 200px; }
+  .foot-note { margin-top: 40px; color: var(--muted-d); }
+  @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(2) { border-right: 0; margin-right: 0; } .stat { border-bottom: 1px solid var(--line-d); padding-bottom: 24px; } }
+
+  /* ---------- Case files: horizontal scroll ---------- */
+  .cases { position: relative; }
+  .cases-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 64px; }
+  .cases-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; width: 100%; }
+  .cases-head .label { margin: 0; }
+  .track { display: flex; gap: 28px; padding: 0 clamp(16px, 4vw, 48px); width: max-content; will-change: transform; }
+  .case { flex: none; width: min(74vw, 940px); min-height: min(64vh, 560px); background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; padding: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; position: relative; transition: transform .6s var(--ease), background .4s; }
+  .case:hover { background: #e9e3d6; }
+  .case::before { content: ""; position: absolute; top: -1px; left: 28px; width: 160px; height: 14px; background: var(--paper-2); border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; transform: translateY(-100%); }
+  .case.intro { width: min(52vw, 620px); background: transparent; border: 0; justify-content: space-between; padding-left: 0; }
+  .case.intro::before { display: none; }
+  .case.intro h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 7.4vw, 118px); line-height: .9; letter-spacing: -.03em; margin: 0; }
+  .case.intro h2 em { color: var(--accent); }
+  .case.intro p { color: var(--muted); max-width: 360px; }
+  .case-tab { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); padding-bottom: 18px; border-bottom: 1px dashed var(--line); margin-bottom: 26px; }
+  .case-tab .st { margin-left: auto; color: #1a8f4c; }
+  .case-tab .st::before { content: "● "; }
+  .case h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.8vw, 58px); line-height: 1; letter-spacing: -.02em; margin: 0 0 28px; max-width: 720px; }
+  .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+  .case-grid h5 { margin: 0 0 6px; font-family: var(--mono); font-weight: 500; font-size: 11px; text-transform: uppercase; color: var(--accent); }
+  .case-grid p { margin: 0; font-size: 15px; }
+  .case-res { margin-top: auto; display: flex; align-items: end; gap: 20px; justify-content: space-between; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--line); }
+  .case-res b { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 6vw, 92px); line-height: .85; letter-spacing: -.03em; }
+  .case-res span { max-width: 300px; font-size: 14px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .tags span { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; }
+  .case-prog { margin: 32px clamp(16px, 4vw, 48px) 0; height: 1px; background: var(--line); position: relative; }
+  .case-prog i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); }
+  @media (max-width: 900px) {
+    .cases { height: auto !important; }
+    .cases-sticky { position: static; height: auto; padding: 96px 0 40px; }
+    .track { flex-direction: column; width: auto; transform: none !important; gap: 40px; }
+    .case, .case.intro { width: 100%; min-height: 0; }
+    .case-grid { grid-template-columns: 1fr; gap: 18px; }
+    .case-prog, .cases-head .counter { display: none; }
+  }
+
+  /* ---------- Toolkit: orbit ---------- */
+  .toolkit { padding: clamp(96px, 12vw, 160px) 0; border-top: 1px solid var(--line); }
+  .tk-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
+  h2.big { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 92px); line-height: .92; letter-spacing: -.03em; margin: 0 0 32px; }
+  h2.big em { color: var(--accent); }
+  .cats { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .cats li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); transition: padding .4s var(--ease); }
+  .cats li:hover { padding-left: 12px; }
+  .cats li span:last-child { color: var(--muted); font-family: var(--mono); font-size: 12px; text-align: right; }
+  .orbit { --s: min(580px, 84vw); position: relative; width: var(--s); aspect-ratio: 1; margin: 0 auto; }
+  .ring { position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; border: 1px solid var(--line); animation: spin var(--t) linear infinite; }
+  .ring.outer { --d: calc(var(--s) * .84); --t: 70s; }
+  .ring.inner { --d: calc(var(--s) * .48); --t: 46s; animation-direction: reverse; }
+  .sk { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(calc(var(--i) * 360deg / var(--n))) translateY(calc(var(--d) / -2)) rotate(calc(var(--i) * -360deg / var(--n))); }
+  .bubble { --b: clamp(62px, 15vw, 98px); position: absolute; left: calc(var(--b) / -2); top: calc(var(--b) / -2); width: var(--b); height: var(--b); border-radius: 50%; display: grid; place-items: center; text-align: center; padding: 8px; font-size: clamp(10px, 2.2vw, 12.5px); font-weight: 500; line-height: 1.15; background: var(--paper); border: 1px solid var(--ink); animation: spin var(--t) linear infinite reverse; transition: background .35s, color .35s; }
+  .ring.inner .bubble { animation-direction: normal; --b: clamp(54px, 13vw, 84px); }
+  .bubble:hover { background: var(--ink); color: var(--paper); }
+  .orbit:hover .ring, .orbit:hover .bubble { animation-play-state: paused; }
+  .hub { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * .25); height: calc(var(--s) * .25); transform: translate(-50%, -50%); border-radius: 50%; background: var(--accent); color: var(--paper); display: grid; place-items: center; text-align: center; font-family: var(--serif); font-size: clamp(18px, 4vw, 30px); line-height: .95; font-style: italic; }
+  .hub small { display: block; font-family: var(--mono); font-style: normal; font-size: 10px; margin-top: 6px; }
+  @media (max-width: 1100px) { .tk-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- On record ---------- */
+  .record { padding: clamp(96px, 12vw, 160px) 0; border-top: 1px solid var(--line); }
+  .recs { border-top: 1px solid var(--ink); margin-bottom: clamp(72px, 10vw, 128px); }
+  .rec { position: relative; isolation: isolate; display: grid; grid-template-columns: 90px 1.4fr 1fr 1fr; gap: 20px; align-items: baseline; padding: 22px 8px; border-bottom: 1px solid var(--line); transition: padding .45s var(--ease); }
+  .rec::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform .45s var(--ease-io); }
+  .rec:hover { padding-left: 24px; color: var(--paper); }
+  .rec:hover::before { transform: none; transform-origin: top; }
+  .rec .t { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 40px); line-height: 1.05; }
+  .rec .y, .rec .n { color: var(--muted); transition: color .3s; }
+  .rec:hover .y, .rec:hover .n { color: var(--accent-l); }
+  .rec { transition: padding .45s var(--ease), color .3s; }
+  @media (max-width: 760px) { .rec { grid-template-columns: 1fr; gap: 4px; } }
+  .ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .way { padding: 26px 22px 26px 0; border-right: 1px solid var(--line); margin-right: 22px; }
+  .way:last-child { border-right: 0; margin-right: 0; }
+  .way b { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--accent); margin-bottom: 40px; }
+  .way h4 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.05; margin: 0 0 10px; }
+  .way p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 960px) { .ways { grid-template-columns: 1fr 1fr; } .way:nth-child(2) { border-right: 0; margin-right: 0; } .way { border-bottom: 1px solid var(--line); } }
+  @media (max-width: 560px) { .ways { grid-template-columns: 1fr; } .way { border-right: 0; margin-right: 0; } .way b { margin-bottom: 14px; } }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--ink); color: var(--paper); padding: clamp(120px, 16vw, 200px) 0 32px; }
+  .contact .label { color: var(--muted-d); }
+  .big-cta { display: inline-block; font-family: var(--serif); font-size: clamp(64px, 13vw, 220px); line-height: .86; letter-spacing: -.04em; margin: 0 0 56px;
+    background: linear-gradient(90deg, var(--accent-l) 50%, var(--paper) 50%); background-size: 200% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position .9s var(--ease-io); }
+  .big-cta:hover { background-position: 0 0; }
+  .big-cta em { padding-right: .06em; }
+  .contact-row { display: flex; justify-content: space-between; gap: 28px; flex-wrap: wrap; align-items: end; padding-bottom: 72px; border-bottom: 1px solid var(--line-d); }
+  .contact-row p { max-width: 420px; color: var(--muted-d); margin: 0; }
+  .colophon { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; color: var(--muted-d); }
+
+  /* ---------- Generic reveal ---------- */
+  [data-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
+  [data-reveal].in { opacity: 1; transform: none; }
+
+  /* ---------- Theme toggle ---------- */
+  .theme-btn { position: relative; z-index: 90; width: 34px; height: 34px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; }
+  .theme-btn i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: transform .7s var(--ease); }
+  [data-theme="dark"] .theme-btn i { transform: rotate(180deg); }
+  .top-actions { display: flex; align-items: center; gap: 14px; flex: none; }
+  @media (max-width: 520px) { #menuTxt { display: none; } .top-actions { gap: 8px; } .brand { font-size: 22px; } }
+
+  /* ---------- Dark theme: the light sections turn charcoal, the black sections stay deep ---------- */
+  [data-theme="dark"] {
+    --paper: #1b1815;
+    --paper-2: #24201c;
+    --ink: #ece5d8;
+    --muted: #a39a8d;
+    --accent: #c9a27e;
+    --accent-l: #c9a27e;
+    --line: rgba(236,229,216,.14);
+  }
+  [data-theme="dark"] .dark, [data-theme="dark"] .contact, [data-theme="dark"] .loader {
+    --ink: #0b0908; --paper: #ece5d8; --accent: #8a5a3c;
+  }
+  [data-theme="dark"] .top { --chip: #2c2723; }
+  [data-theme="dark"] .top.on-dark { --hb: #0b0908; --hf: #ece5d8; --chip: #221e1b; }
+  [data-theme="dark"] .top.on-dark .path li.now { color: #0b0908; }
+  [data-theme="dark"] .menu-open .top { --hb: var(--accent); --hf: var(--paper); --cm: var(--paper); border-color: transparent; }
+  [data-theme="dark"] .menu-open .brand i { color: var(--paper); }
+  [data-theme="dark"] .menu li, [data-theme="dark"] .menu li:last-child { border-color: rgba(27,24,21,.25); }
+  [data-theme="dark"] .case:hover { background: #2b2621; }
+  [data-theme="dark"] .case-tab .st { color: #5cc893; }
+  [data-theme="dark"] .rec:hover .y, [data-theme="dark"] .rec:hover .n { color: var(--paper); }
+  [data-theme="dark"] .bubble:hover { color: var(--paper); }
+
+  /* Circular reveal when switching themes (browsers with View Transitions) */
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+    .loader { display: none; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-row mono"><span>Deploying</span><span>abhijith / production</span></div>
+  <div class="ld-big"><span id="ldNum">0</span><i>%</i></div>
+  <div class="ld-foot mono"><span class="ld-log" id="ldLog">› Validating components…</span><span class="ld-bar"><i id="ldBar"></i></span></div>
+</div>
+
+<div class="cursor" id="cursor"><span id="cursorLabel"></span></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header class="top" id="top-bar">
+  <a href="#top" class="brand">Abhijith <i>B R</i></a>
+  <ol class="path" id="path" aria-label="Page progress">
+    <li data-go="top">Opened</li>
+    <li data-go="profile">Profile</li>
+    <li data-go="work">Case files</li>
+    <li data-go="toolkit">Toolkit</li>
+    <li data-go="record">On record</li>
+    <li data-go="contact">Resolved</li>
+  </ol>
+  <span class="stage-m mono" id="stageM">01 · Opened</span>
+  <div class="top-actions">
+    <button class="theme-btn" id="themeBtn" aria-label="Switch to dark theme"><i></i></button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span id="menuTxt">Menu</span><i></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Main">
+  <ul>
+    <li><a href="#profile"><small>02</small>Profile</a></li>
+    <li><a href="#work"><small>03</small>Case files</a></li>
+    <li><a href="#toolkit"><small>04</small>Toolkit</a></li>
+    <li><a href="#record"><small>05</small>On record</a></li>
+    <li><a href="#contact"><small>06</small>Contact</a></li>
+  </ul>
+  <div class="menu-foot mono">
+    <a href="https://www.linkedin.com/in/abhijith-b-r-65262317b" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://www.salesforce.com/trailblazer/abhbr" target="_blank" rel="noopener">Trailhead ↗</a>
+    <a href="Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+  </div>
+</nav>
+
+<main>
+<!-- 01 HERO -->
+<section class="hero" id="top" data-tone="light">
+  <div class="wrap">
+    <div class="meta mono">
+      <div><small>Case no.</small>SF-0042</div>
+      <div><small>Opened</small>Aug 2022</div>
+      <div><small>Status</small><span class="live">Open to work</span></div>
+      <div><small>Based in</small>Bengaluru · Remote</div>
+    </div>
+    <h1 class="hero-title" aria-label="Salesforce admin who ships to production.">
+      <span class="line"><span style="--d:.05s">Salesforce admin</span></span>
+      <span class="line indent"><span style="--d:.15s"><em>who ships</em></span></span>
+      <span class="line"><span style="--d:.25s">to production.</span></span>
+    </h1>
+    <div class="hero-foot">
+      <div data-reveal style="--d:.5s">
+        <p>I'm <b>Abhijith</b>, a PD1-certified Salesforce Administrator &amp; Developer. For 4+ years I've taken US client orgs from the first requirements call to go-live, and kept them running in production.</p>
+        <div class="btns">
+          <a class="btn solid" href="#work" data-magnet>View case files →</a>
+          <a class="btn" href="Resume.pdf" target="_blank" rel="noopener" data-magnet>Resume ↓</a>
+        </div>
+      </div>
+      <a class="badge" href="#profile" aria-label="Scroll to profile" data-cursor="Open">
+        <svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="circ" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+          <text><textPath href="#circ">Open case ✳ scroll to review ✳ </textPath></text></svg>
+        <b>↓</b>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 PROFILE -->
+<section class="dark-wrap" id="profile" data-tone="dark">
+  <div class="dark" id="darkPanel">
+    <div class="wrap">
+      <p class="label mono">(02) Profile</p>
+      <p class="statement" id="statement">Four years inside regulated, deadline-driven patent orgs. I configure, automate with Flow and Apex, and lead client implementations from first call to go-live. When production breaks at 9 PM IST, <em>I'm the one who finds the root cause.</em></p>
+      <div class="stats" id="stats">
+        <div class="stat"><div class="odo" data-value="4" data-suffix="+"></div><p>Years on production Salesforce orgs</p></div>
+        <div class="stat"><div class="odo" data-value="10" data-suffix="+" data-ph></div><p>Client orgs implemented end-to-end</p></div>
+        <div class="stat"><div class="odo" data-value="800" data-suffix="+"></div><p>Production issues resolved within SLA</p></div>
+        <div class="stat"><div class="odo" data-value="40" data-suffix="%" data-ph></div><p>Less manual data entry with Flows</p></div>
+      </div>
+      <p class="foot-note mono"><span style="color:var(--accent-l)">*</span> Placeholder figure. Replace with your real number.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CASE FILES -->
+<section class="cases" id="work" data-tone="light">
+  <div class="cases-sticky">
+    <div class="wrap cases-head">
+      <p class="label mono">(03) Case files</p>
+      <p class="mono counter"><span id="caseNow">01</span> / 02</p>
+    </div>
+    <div class="track" id="track">
+      <article class="case intro">
+        <h2>Two cases.<br><em>Both resolved.</em></h2>
+        <p>Real problems from production orgs. Client names are anonymised. Keep scrolling to move through the files.</p>
+      </article>
+      <article class="case" data-cursor="Case A">
+        <div class="case-tab mono"><span>Case 03-A</span><span>Automation</span><span class="st">Resolved</span></div>
+        <h3>Automating the patent lifecycle with Flows</h3>
+        <div class="case-grid">
+          <div><h5>Problem</h5><p>Paralegals tracked renewals, reminders and validations by hand, which led to missed steps and data errors.</p></div>
+          <div><h5>What I built</h5><p>Record-triggered and scheduled Flows for reminders, renewals and validation, designed to stay within governor limits.</p></div>
+        </div>
+        <div class="case-res"><b>~40%<span class="ph-mark">*</span></b><span>less manual data entry across client orgs</span></div>
+        <div class="tags"><span>Record-Triggered Flow</span><span>Scheduled Flow</span><span>Validation Rules</span></div>
+      </article>
+      <article class="case" data-cursor="Case B">
+        <div class="case-tab mono"><span>Case 03-B</span><span>Troubleshooting</span><span class="st">Resolved</span></div>
+        <h3>A critical production issue, solved at the root</h3>
+        <div class="case-grid">
+          <div><h5>Problem</h5><p>A time-sensitive failure was blocking client users, and it wasn't clear whether config or code was the cause.</p></div>
+          <div><h5>What I built</h5><p>Traced it through debug logs across Flow and Apex, isolated the root cause, and shipped the fix with test and rollback plans.</p></div>
+        </div>
+        <div class="case-res"><b>In SLA</b><span>and recognised internally with the Rising Star award</span></div>
+        <div class="tags"><span>Root Cause Analysis</span><span>Apex</span><span>Debug Logs</span></div>
+      </article>
+    </div>
+    <div class="case-prog"><i id="caseBar"></i></div>
+  </div>
+</section>
+
+<!-- 04 TOOLKIT -->
+<section class="toolkit" id="toolkit" data-tone="light">
+  <div class="wrap tk-grid">
+    <div>
+      <p class="label mono" data-reveal>(04) Toolkit</p>
+      <h2 class="big" data-reveal>Clicks first.<br><em>Code when it counts.</em></h2>
+      <ul class="cats" data-reveal style="--d:.1s">
+        <li><span>Automation</span><span>Flow · Approvals · Validation</span></li>
+        <li><span>Security</span><span>Profiles · Perm sets · Record sharing</span></li>
+        <li><span>Data</span><span>Data Loader · Workbench · Reports</span></li>
+        <li><span>Development</span><span>Apex · LWC · SOQL · REST</span></li>
+        <li><span>Delivery</span><span>Weekly client syncs · UAT · Change sets</span></li>
+        <li><span>Tools</span><span>Git · Pull requests · Workday</span></li>
+      </ul>
+    </div>
+    <div class="orbit" data-reveal style="--d:.15s" role="list" aria-label="Salesforce skills">
+      <div class="ring outer" style="--n:10">
+        <div class="sk" style="--i:0"><div class="bubble" role="listitem">Flow Builder</div></div>
+        <div class="sk" style="--i:1"><div class="bubble" role="listitem">Permission Sets</div></div>
+        <div class="sk" style="--i:2"><div class="bubble" role="listitem">Data Loader</div></div>
+        <div class="sk" style="--i:3"><div class="bubble" role="listitem">Approval Process</div></div>
+        <div class="sk" style="--i:4"><div class="bubble" role="listitem">Reports &amp; Dashboards</div></div>
+        <div class="sk" style="--i:5"><div class="bubble" role="listitem">REST API</div></div>
+        <div class="sk" style="--i:6"><div class="bubble" role="listitem">Change Sets</div></div>
+        <div class="sk" style="--i:7"><div class="bubble" role="listitem">Custom Metadata</div></div>
+        <div class="sk" style="--i:8"><div class="bubble" role="listitem">Git &amp; Pull Requests</div></div>
+        <div class="sk" style="--i:9"><div class="bubble" role="listitem">Workday</div></div>
+      </div>
+      <div class="ring inner" style="--n:4">
+        <div class="sk" style="--i:0"><div class="bubble" role="listitem">Apex</div></div>
+        <div class="sk" style="--i:1"><div class="bubble" role="listitem">LWC</div></div>
+        <div class="sk" style="--i:2"><div class="bubble" role="listitem">SOQL</div></div>
+        <div class="sk" style="--i:3"><div class="bubble" role="listitem">Record Sharing</div></div>
+      </div>
+      <div class="hub"><div>Sales<br>force<small>4+ yrs</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ON RECORD -->
+<section class="record" id="record" data-tone="light">
+  <div class="wrap">
+    <p class="label mono" data-reveal>(05) On record</p>
+    <h2 class="big" data-reveal>Certified, recognised,<br><em>and good on calls.</em></h2>
+    <div class="recs" data-reveal style="--d:.1s">
+      <div class="rec"><span class="y mono">PD1</span><span class="t">Platform Developer I</span><span>Salesforce</span><span class="n mono">Certified</span></div>
+      <div class="rec"><span class="y mono">2023</span><span class="t">Rising Star Award</span><span>MaxVal</span><span class="n mono">Solution delivery</span></div>
+      <div class="rec"><span class="y mono">MCA</span><span class="t">Master of Computer Applications</span><span>CMR Institute of Technology</span><span class="n mono">CGPA 8.5</span></div>
+      <div class="rec"><span class="y mono">BCA</span><span class="t">Bachelor of Computer Applications</span><span>LB &amp; SBS College, Sagar</span><span class="n mono">Graduated</span></div>
+    </div>
+    <div class="ways">
+      <div class="way" data-reveal><b>(i)</b><h4>Listen first</h4><p>Requirement calls with US clients, turned into clear, testable specs.</p></div>
+      <div class="way" data-reveal style="--d:.08s"><b>(ii)</b><h4>Explain plainly</h4><p>Root causes and fixes explained to non-technical users.</p></div>
+      <div class="way" data-reveal style="--d:.16s"><b>(iii)</b><h4>Weekly sync-ups</h4><p>A sync-up call with each client every week to review ongoing issues, share progress and keep service quality high. No surprises.</p></div>
+      <div class="way" data-reveal style="--d:.24s"><b>(iv)</b><h4>Lift the team</h4><p>Coordinating paralegal, data and implementation teams, and training new hires.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CONTACT -->
+<section class="contact" id="contact" data-tone="dark">
+  <div class="wrap">
+    <p class="label mono">(06) Resolution</p>
+    <a class="big-cta" href="mailto:abhijithpoojari1122@gmail.com" data-cursor="Email">Let's close<br><em>this case.</em></a>
+    <div class="contact-row">
+      <p>Open to Salesforce Administrator, Salesforce Developer and Salesforce Troubleshooting Specialist roles. Bengaluru, hybrid or remote.</p>
+      <div class="btns">
+        <button class="btn solid" id="copyEmail" data-email="abhijithpoojari1122@gmail.com" data-magnet>Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/abhijith-b-r-65262317b" target="_blank" rel="noopener" data-magnet>LinkedIn ↗</a>
+        <a class="btn" href="https://www.salesforce.com/trailblazer/abhbr" target="_blank" rel="noopener" data-magnet>Trailhead ↗</a>
+        <a class="btn" href="Resume.pdf" target="_blank" rel="noopener" data-magnet>Resume ↓</a>
+      </div>
+    </div>
+    <div class="colophon mono">
+      <span>© 2026 Abhijith B R</span>
+      <span>Bengaluru · <span id="clock">--:--</span> IST</span>
+      <span>Designed &amp; built by hand</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const body = document.body;
+
+  /* ---- Loader: fake deployment ---- */
+  const logs = [[0, '› Validating components…'], [30, '› Running Apex tests… 100% pass'], [62, '› Deploying flows & permission sets…'], [92, '✓ Deployment succeeded']];
+  function finishLoad() {
+    $('#loader').classList.add('done');
+    body.classList.remove('locked');
+    setTimeout(() => body.classList.add('ready'), 250);
+  }
+  if (reduce) { finishLoad(); }
+  else {
+    const t0 = performance.now(), dur = 2000;
+    const tick = now => {
+      const p = clamp((now - t0) / dur), v = Math.round(100 * (1 - Math.pow(1 - p, 2.2)));
+      $('#ldNum').textContent = v;
+      $('#ldBar').style.width = v + '%';
+      $('#ldLog').textContent = logs.filter(l => v >= l[0]).pop()[1];
+      if (p < 1) requestAnimationFrame(tick); else setTimeout(finishLoad, 350);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* ---- Menu ---- */
+  const menuBtn = $('#menuBtn');
+  const setMenu = open => {
+    body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    $('#menuTxt').textContent = open ? 'Close' : 'Menu';
+  };
+  menuBtn.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
+  $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  $$('#path li').forEach(li => li.addEventListener('click', () => $('#' + li.dataset.go).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })));
+
+  /* ---- Theme toggle: circular reveal from the button ---- */
+  const themeBtn = $('#themeBtn'), html = document.documentElement;
+  const syncThemeLabel = () => themeBtn.setAttribute('aria-label', html.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  syncThemeLabel();
+  themeBtn.addEventListener('click', () => {
+    const apply = () => {
+      if (html.dataset.theme === 'dark') delete html.dataset.theme; else html.dataset.theme = 'dark';
+      try { localStorage.setItem('theme', html.dataset.theme || 'light'); } catch (e) {}
+      syncThemeLabel();
+    };
+    if (!document.startViewTransition || reduce) return apply();
+    const r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(() => {
+      html.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => {}); // the theme still changes if the animation is skipped (e.g. tab hidden)
+  });
+
+  /* ---- Split statement into words for the scroll-lit effect ---- */
+  const statement = $('#statement');
+  (function split(el) {
+    [...el.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) frag.append(part);
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); }
+        });
+        n.replaceWith(frag);
+      } else split(n);
+    });
+  })(statement);
+  const words = $$('.w', statement);
+
+  /* ---- Odometer numbers ---- */
+  $$('.odo').forEach(el => {
+    const val = el.dataset.value;
+    el.setAttribute('aria-label', val + (el.dataset.suffix || ''));
+    [...val].forEach(ch => {
+      const d = document.createElement('span'); d.className = 'dig';
+      const r = document.createElement('span'); r.className = 'reel'; r.dataset.n = ch;
+      for (let i = 0; i <= 9; i++) { const s = document.createElement('span'); s.textContent = i; r.append(s); }
+      d.append(r); el.append(d);
+    });
+    const suf = document.createElement('em'); suf.className = 'suf'; suf.textContent = el.dataset.suffix || ''; el.append(suf);
+    if (el.hasAttribute('data-ph')) { const m = document.createElement('span'); m.className = 'ph-mark'; m.textContent = '*'; el.append(m); }
+  });
+  const rollStats = () => $$('.reel').forEach((r, i) => {
+    r.style.transitionDelay = (i * 0.09) + 's';
+    r.style.transform = `translateY(-${r.dataset.n}em)`;
+  });
+
+  /* ---- Reveal on enter ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if (e.target.id === 'stats') rollStats();
+    io.unobserve(e.target);
+  }), { threshold: 0.18 });
+  $$('[data-reveal]').forEach(el => io.observe(el));
+  io.observe($('#stats'));
+
+  /* ---- Horizontal case files ---- */
+  const cases = $('#work'), track = $('#track');
+  const desk = matchMedia('(min-width: 901px)');
+  let dist = 0;
+  function sizeCases() {
+    if (desk.matches) {
+      dist = Math.max(0, track.scrollWidth - innerWidth);
+      cases.style.height = (dist + innerHeight) + 'px';
+    } else { dist = 0; cases.style.height = ''; track.style.transform = ''; }
+  }
+
+  /* ---- Scroll-driven loop ---- */
+  const sections = $$('main > section');
+  const pathLis = $$('#path li');
+  const names = ['Opened', 'Profile', 'Case files', 'Toolkit', 'On record', 'Resolved'];
+  const topBar = $('#top-bar'), dark = $('#darkPanel'), profile = $('#profile');
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const vh = innerHeight;
+
+    // current stage
+    let cur = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= 70) cur = i; });
+    pathLis.forEach((li, i) => { li.classList.toggle('done', i < cur); li.classList.toggle('now', i === cur); });
+    $('#stageM').textContent = String(cur + 1).padStart(2, '0') + ' · ' + names[cur];
+    topBar.classList.toggle('on-dark', sections[cur].dataset.tone === 'dark');
+
+    // dark panel expands to full width
+    const pr = profile.getBoundingClientRect();
+    const p = clamp((vh - pr.top) / (vh * 0.75));
+    dark.style.setProperty('--cx', ((1 - p) * 5) + 'vw');
+    dark.style.setProperty('--cr', ((1 - p) * 44) + 'px');
+
+    // statement words light up
+    const sr = statement.getBoundingClientRect();
+    const sp = clamp((vh * 0.85 - sr.top) / (sr.height + vh * 0.35));
+    const lit = Math.round(sp * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < lit));
+
+    // horizontal track
+    if (dist > 0) {
+      const cr = cases.getBoundingClientRect();
+      const hp = clamp(-cr.top / (cases.offsetHeight - vh));
+      track.style.transform = `translate3d(${-hp * dist}px,0,0)`;
+      $('#caseBar').style.width = (hp * 100) + '%';
+      $('#caseNow').textContent = '0' + clamp(Math.floor(hp * 2.2) + 1, 1, 2);
+    }
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', () => { sizeCases(); req(); });
+  document.fonts && document.fonts.ready.then(() => { sizeCases(); req(); });
+  sizeCases(); onScroll();
+
+  /* ---- Custom cursor + magnetic buttons (fine pointers only) ---- */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    document.documentElement.classList.add('has-cursor');
+    const c = $('#cursor'), dot = $('#cursorDot'), label = $('#cursorLabel');
+    let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px)`; });
+    (function follow() {
+      cx += (mx - cx) * 0.16; cy += (my - cy) * 0.16;
+      c.style.transform = `translate(${cx}px,${cy}px)`;
+      requestAnimationFrame(follow);
+    })();
+    document.addEventListener('pointerover', e => {
+      const t = e.target.closest('[data-cursor]'), l = e.target.closest('a, button, .path li, .bubble');
+      c.classList.toggle('big', !!t);
+      c.classList.toggle('link', !t && !!l);
+      label.textContent = t ? t.dataset.cursor : '';
+    });
+    $$('[data-magnet]').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px,${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transition = 'transform .6s cubic-bezier(.19,1,.22,1), color .45s'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 600); });
+    });
+  }
+
+  /* ---- Copy email + IST clock ---- */
+  const copyBtn = $('#copyEmail');
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(copyBtn.dataset.email); copyBtn.textContent = 'Copied ✓'; }
+    catch (e) { location.href = 'mailto:' + copyBtn.dataset.email; }
+    setTimeout(() => copyBtn.textContent = 'Copy email', 2000);
+  });
+  const clock = () => $('#clock').textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date());
+  clock(); setInterval(clock, 30000);
+})();
+</script>
+</body>
+</html>
